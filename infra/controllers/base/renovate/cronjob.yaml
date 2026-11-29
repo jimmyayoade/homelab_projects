@@ -12,7 +12,7 @@ spec:
         spec:
           restartPolicy: Never
           containers:
-          - image: renovate/renovate:44.262.0@sha256:4c5d7663f0d5e072d5e6066a64789b199fce2d592ae0d283609b5070d66b408b
+          - image: renovate/renovate:45.4.0@sha256:fee4fdbe137e25cfaa5f4a53f6be4869afae9fd6e32dc94c8855554d8f020f89
             name: renovate
             args:
             - jimmyayoade/homelab_projects
