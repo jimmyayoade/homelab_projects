@@ -59,8 +59,12 @@ spec:
           value: "192.168.101.0/24"
         # Tags need to be created in the console or the pod would
         # be stuck in a crashloop.
+        # --reset: `tailscale up` refuses to start if the prefs saved in
+        # the state Secret have a flag that isn't passed here (e.g. after
+        # removing one). --reset sets anything not passed back to its
+        # default, so the env vars here are the whole config.
         - name: TS_EXTRA_ARGS
-          value: "--advertise-tags=tag:jim-kube"
+          value: "--advertise-tags=tag:jim-kube --reset"
         # Helps with proper logging.
         - name: POD_NAME
           valueFrom:
