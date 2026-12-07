@@ -60,7 +60,7 @@ spec:
         # Tags need to be created in the console or the pod would
         # be stuck in a crashloop.
         - name: TS_EXTRA_ARGS
-          value: "--advertise-tags=tag:jim-kube --advertise-exit-node"
+          value: "--advertise-tags=tag:jim-kube"
         # Helps with proper logging.
         - name: POD_NAME
           valueFrom:
