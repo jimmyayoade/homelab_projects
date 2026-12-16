@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Kubernetes version the cluster runs, for kubeconform's built-in schemas.
-KUBERNETES_VERSION="1.34.5"
+KUBERNETES_VERSION="1.37.3"
 
 failed=0
 fail() { echo "  FAIL: $*"; failed=1; }

@@ -138,7 +138,7 @@ It runs every check even after a failure, so one run lists every problem:
 
 - **YAML parses**, for every `.yaml` file.
 - **Every `kustomization.yaml` builds**, bases included, so a base is valid on its own and not only through an overlay.
-- **Schemas:** the built overlays and the Flux objects in `clusters/stage/` are validated with `kubeconform -strict` against Kubernetes 1.34.5 (the cluster's version) and Flux's own CRD schemas, at the version `gotk-components.yaml` was generated with. Strict mode catches unknown fields such as a misspelled key. Secrets are skipped here, since SOPS adds a top-level `sops:` key.
+- **Schemas:** the built overlays and the Flux objects in `clusters/stage/` are validated with `kubeconform -strict` against Kubernetes 1.37.3 (the cluster's version) and Flux's own CRD schemas, at the version `gotk-components.yaml` was generated with. Strict mode catches unknown fields such as a misspelled key. Secrets are skipped here, since SOPS adds a top-level `sops:` key.
 - **Images are pinned** as `tag@sha256:digest` in every pod spec, and chart images set through HelmRelease values have a digest.
 - **Every `volumeMount` names a volume that exists.** The API server rejects the pod otherwise, which fails the whole Flux Kustomization.
 - **Every Secret is SOPS-encrypted**: it has a `sops:` block and every `data`/`stringData` value is `ENC[...]`.
